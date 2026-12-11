@@ -27,3 +27,4 @@ epub/output/*
 # chart images are PDFs
 !images/**/*.pdf
 __pycache__/
+work/

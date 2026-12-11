@@ -8,6 +8,8 @@ lang/<lang>/covers/<layout>/front.jpg and back.jpg at 300 dpi in the exact page
 proportions of each layout (the book includes them at full page size).
 """
 import os, subprocess, sys, tempfile, shutil
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fplib import load_config  # noqa: E402
 
 LAYOUTS = {  # paper width, height (same as latex-setup/layout/*.sty)
     'us-letter': ('8.5in', '11in'),
@@ -17,15 +19,16 @@ LAYOUTS = {  # paper width, height (same as latex-setup/layout/*.sty)
     'book-print': ('6in', '9in'),
     'mobile': ('3in', '6in'),
 }
-BABEL = {'en': 'english', 'es': 'spanish'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def render(lang, layout, side, tmp):
+    babel = load_config(lang).get('babel', 'english') if lang != 'en' else 'english'
+    babel = {'ngerman': 'german', 'naustrian': 'german', 'brazilian': 'portuguese'}.get(babel, babel)  # polyglossia names
     w, h = LAYOUTS[layout]
     name = f'cover-{layout}-{side}'
     tex = (rf'\def\coverwidth{{{w}}}\def\coverheight{{{h}}}'
-           rf'\def\coverlang{{{lang}}}\def\coverbabel{{{BABEL.get(lang, "english")}}}'
+           rf'\def\coverlang{{{lang}}}\def\coverbabel{{{babel}}}'
            rf'\def\coverside{{{side}}}'
            r'\input{latex-setup/covers/cover-template}')
     cmd = ['xelatex', '-interaction=nonstopmode', '-halt-on-error',

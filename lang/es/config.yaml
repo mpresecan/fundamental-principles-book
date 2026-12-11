@@ -1,4 +1,16 @@
 # Settings used by the translation scripts (scripts/translation.py)
+#
+# STYLE SHEET (Spanish) -- every chapter follows these decisions
+# - Bible: Reina-Valera 1960 wording, Spanish book names (Romanos, Apocalipsis; abbreviations Rom., Apoc., Éx., Isa.).
+# - Ellen White -> "Elena G. de White"; other authors as written (James White, Uriah Smith, ...).
+# - Publication titles stay in English inside \textit{...} (The Desire of Ages, Manuscript 129, The Review and Herald).
+# - Source lines: par. -> párr.; No. -> n.º; Book -> Libro; Vol. stays; "brackets added/original" -> "corchetes
+#   añadidos/originales"; "Bible verse(s) brought into text from footnote" -> "versículo(s) bíblico(s) traído(s) al
+#   texto desde una nota al pie".
+# - Dates: "15 de diciembre de 1885"; BC/AD -> "a. C." / "d. C.".
+# - Group labels: Versículos bíblicos / Elena G. de White / Primeros adventistas / Conclusión.
+# - 1889 statements: the Spanish 1889 text from the Forgotten Pillar (lang/es/suggestions/appendix.txt).
+# - Quotation marks: English curly quotes “ ” and ‘ ’ are kept.
 # Mappings follow the Spanish edition of The Forgotten Pillar (forgotten-pillar/the-forgotten-pillar-book, lang/es)
 language: "Spanish"
 babel: "spanish"

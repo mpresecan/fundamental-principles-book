@@ -41,6 +41,11 @@ images/
   figures/                    tabernacle, Ten Commandments, American Costume, title globe
   charts/                     2300-day prophecy and prophecy timeline (vector PDF)
 scripts/                      AI translation and helper scripts
+  agent-chunks.py             split / check / assemble chapters for coding agents
+  check-translation.py        compares a translation's LaTeX structure with English
+  make-covers.py              renders the covers of a language for every layout
+AGENTS.md, CLAUDE.md          instructions for coding agents
+docs/MANUAL-TRANSLATION.md    guide for human translators and proofreaders
 tools/pdf-conversion/         the scripts that converted the print PDF into these LaTeX files
 ```
 
@@ -63,6 +68,26 @@ Chapters contain only text and a small set of semantic macros, so they translate
 | `prophecytable`, `\prophecysection`, `\prophecyrow{}{}{}{}` | Prophecy & Fulfillment table (Principle 7) |
 
 Labels printed by the macros (“Fundamental Principle”, “NOTE:”, “Table of Contents”) live in `lang/<lang>/frontmatter/general.tex`.
+
+## Translating
+
+Three ways to translate the book — all produce the same `lang/<code>/` folder and are checked by `scripts/check-translation.py`:
+
+| Route | For | Guide |
+|---|---|---|
+| **Coding agent** (Claude Code, OpenAI Codex, Cursor, …) | best quality; the agent translates chapter by chapter, fixes check failures itself and commits each chapter | [AGENTS.md](AGENTS.md) |
+| **API script** | unattended bulk translation with your own API key | [below](#translating-with-ai) |
+| **By hand** | translators and proofreaders, in an editor or on Overleaf | [docs/MANUAL-TRANSLATION.md](docs/MANUAL-TRANSLATION.md) |
+
+Agent quick start, from the repository root (Claude Code picks up `CLAUDE.md` → `AGENTS.md`, Codex reads `AGENTS.md`):
+
+```bash
+claude "Translate the book into Portuguese (code pt, Bible: Almeida Revista e Corrigida) following AGENTS.md."
+codex  "Follow AGENTS.md and continue the pt translation."
+```
+
+Translations in this repository: Spanish (`es`, complete, not yet proofread by a native speaker), German (`de`, in progress).
+Proofreading and new languages are welcome as pull requests.
 
 ## Translating with AI
 
