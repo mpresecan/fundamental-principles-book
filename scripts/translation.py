@@ -41,6 +41,7 @@ Rules:
 2. Quotations:
    - Bible verses: use the wording of the "{cfg['bible_verse_translation']}" Bible. Keep the reference after the verse (translate book names into {language}).
    - Ellen White and the early Adventist pioneers: translate faithfully and completely, keeping square brackets, ellipses (...., ...) and quotation marks.
+   - Quotations under \\sourcegroup{{Ellen White}} or with an Ellen White \\source{{}} are written by a woman: use feminine grammatical forms for her first person (e.g. "I was shown" in a gendered language). Pioneers' quotations use masculine forms unless the author is a woman.
    - Keep the typographic quotation marks of the target language.
 3. References in \\source{{}}: keep author names and the titles of publications as in English (they identify the original sources); translate only the descriptive words such as "Vol.", "p.", "pp.", "par.", "No.", "brackets added", "brackets original", "Bible verse brought into text from footnote", month names.
 4. Use these terms consistently:
