@@ -1,0 +1,54 @@
+# Settings used by the translation scripts (scripts/translation.py)
+# The wording of the 28 principles follows the human-reviewed German translation
+# "Fundamentale Glaubensprinzipien der Siebenten-Tags-Adventisten 1889" (J7: Jünger Christi, www.J-7.org, 11.06.2026).
+language: "German"
+babel: "ngerman"
+bible_verse_translation: "Lutherbibel 1912"
+# German uses „ “ and ‚ ‘ — do not convert to English typographic quotes
+fix_quotation_marks: false
+translation_mapping:
+  # --- terms shared with The Forgotten Pillar
+  "personality": "Persönlichkeit"
+  "the personality of God": "die Persönlichkeit Gottes"
+  "the express image of His person": "das Ebenbild seines Wesens"
+  "fundamental beliefs": "Glaubensüberzeugungen"
+  "waymarks": "Wegweiser"
+  "Seventh-day Adventist Church": "Gemeinschaft der Siebenten-Tags-Adventisten"
+  "spiritualism": "Spiritismus"
+  "spiritualizers": "Vergeistiger"
+  "the Trinity doctrine": "die Trinitätslehre"
+  "A Declaration of the Fundamental Principles, Taught and Practiced by the Seventh-Day Adventists": "Eine Erklärung der Fundamentalen Glaubensprinzipien, die von den Siebenten-Tags-Adventisten gelehrt und praktiziert werden"
+  # --- this book
+  "Fundamental Principle": "Fundamentales Glaubensprinzip"
+  "fundamental principles": "fundamentale Glaubensprinzipien"
+  "The Fundamental Principles": "Die Fundamentalen Glaubensprinzipien"
+  "foundation principles": "Grundprinzipien"
+  "pillars of our faith": "Säulen unseres Glaubens"
+  "landmarks": "Marksteine"
+  "Bible Verses": "Bibelverse"
+  "Ellen White": "Ellen G. White"
+  "Early Adventists": "Frühe Adventisten"
+  "Adventist pioneers": "adventistische Pioniere"
+  "Conclusion": "Schlussfolgerung"
+  "NOTE:": "ANMERKUNG:"
+  "present truth": "gegenwärtige Wahrheit"
+  "the third angel’s message": "die dritte Engelsbotschaft"
+  "the three angels’ messages": "die drei Engelsbotschaften (die drei Botschaften von Offenbarung 14)"
+  "the investigative judgment": "das Untersuchungsgericht"
+  "the cleansing of the sanctuary": "die Reinigung des Heiligtums"
+  "the most holy place": "das Allerheiligste"
+  "the holy place": "das Heilige"
+  "the daily": "das Tägliche"
+  "the mark of the beast": "das Malzeichen des Tieres"
+  "the image of the beast": "das Bild des Tieres"
+  "Spirit of Prophecy": "Geist der Weissagung"
+  "the Year Book": "das Jahrbuch"
+  "fundamental beliefs (modern)": "Glaubensüberzeugungen"
+  "Seventh-day Adventist": "Siebenten-Tags-Adventist"
+  "Judgment Hour Ministries": "Judgment Hour Ministries"
+  "brackets added": "Klammern hinzugefügt"
+  "brackets original": "Klammern im Original"
+# Reference lines (\source): book and periodical titles stay in English;
+# p. -> S., par. -> Abs., Vol. -> Bd., dates as „10. Juli 1888“.
+# Bible references use Luther book names and verse numbering, written as in that translation:
+# "1 Mose 2,2-3", "Johannes 3,3.5", "Maleachi 3,19" (KJV Mal. 4:1), "5 Mose 29,28" (KJV Deut. 29:29).
