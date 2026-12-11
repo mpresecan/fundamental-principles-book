@@ -1,0 +1,30 @@
+% Front matter: title page
+\frontmatter
+
+\begingroup
+\thispagestyle{empty}
+
+\begin{center}
+    \vspace*{1cm}
+    {\cinzel\color{fpblue}\Large --- \bookpretitle{} ---\par}
+    \vspace{0.3cm}
+    \ifdim \textwidth < 400pt
+      {\fpscript\color{fpblue}\fontsize{34}{40}\selectfont \booktitle\par}
+    \else
+      {\fpscript\color{fpblue}\fontsize{48}{56}\selectfont \booktitle\par}
+    \fi
+    \vspace{0.8cm}
+    {\cinzel\large\itshape \parbox[c]{0.85\linewidth}{\centering \subtitle}\par}
+
+    \vfill
+    \includegraphics[width=0.55\linewidth]{images/figures/title-globe.png}
+    \vfill
+
+    {\cinzel\small\color{fpblue}\itshape \parbox[c]{0.8\linewidth}{\centering \tagline}\par}
+    \vspace{1cm}
+    {\large \authorname} \\[0.3em]
+    {\small \publisher, \editionyear}
+\end{center}
+
+\endgroup
+\clearpage

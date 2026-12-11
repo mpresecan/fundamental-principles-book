@@ -1,0 +1,15 @@
+\ifepub
+\else
+  \clearpage
+  \thispagestyle{empty}
+  \mbox{}
+  \clearpage
+  \thispagestyle{empty}
+  % full-page back cover for the current language and layout
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center) {%
+      \includegraphics[width=\paperwidth,height=\paperheight]{lang/\currentlang/covers/\currentlayout/back}%
+    };
+  \end{tikzpicture}
+  \mbox{}
+\fi

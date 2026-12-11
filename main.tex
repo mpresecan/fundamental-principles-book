@@ -1,0 +1,51 @@
+% The Fundamental Principles -- LaTeX edition
+% Book: (c) 2025 Judgment Hour Ministries (JudgmentHour.org)
+% LaTeX project structure modelled on github.com/forgotten-pillar/the-forgotten-pillar-book
+
+
+% ---- THIS IS THE PLACE TO CHANGE THE LANGUAGE AND LAYOUT ----
+\def\currentlang{en} % currently: en
+\def\currentlayout{us-letter} % all options: book-print, iso-a4, iso-a5, mobile, us-letter, us-letter-half
+
+% Pre-calculate the font size into a macro
+\edef\myfontsize{%
+  \ifnum\pdfstrcmp{\currentlayout}{iso-a4}=0 12pt\else
+    \ifnum\pdfstrcmp{\currentlayout}{us-letter}=0 12pt\else
+      \ifnum\pdfstrcmp{\currentlayout}{mobile}=0 10pt\else 11pt\fi
+    \fi
+  \fi%
+}
+
+% Pre-calculate the qr code size into a macro
+\edef\qrcodesize{%
+  \ifnum\pdfstrcmp{\currentlayout}{iso-a4}=0 2.5cm\else
+    \ifnum\pdfstrcmp{\currentlayout}{us-letter}=0 2.5cm\else 1.5cm\fi
+  \fi%
+}
+
+\documentclass[\myfontsize,openany]{extbook}
+
+% Input and output encoding (LGR is needed for the few Greek words)
+\usepackage[LGR,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Styling packages
+\usepackage{latex-setup/styles/epub}
+\usepackage{latex-setup/styles/options}
+\usepackage{latex-setup/styles/fundamentalprinciples}
+
+% Load the appropriate layout package
+\usepackage{latex-setup/layout/\currentlayout}
+
+% Load language-specific general content (babel, title, labels, copyright data)
+\input{lang/\currentlang/frontmatter/general}
+
+\title{\booktitle}
+\author{\authorname}
+
+\begin{document}
+\input{latex-setup/covers/front}
+\input{latex-setup/covers/first-page}
+\input{lang/\currentlang/content}
+\input{latex-setup/covers/back}
+\end{document}

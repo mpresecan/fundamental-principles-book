@@ -1,0 +1,232 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{latex-setup/styles/fundamentalprinciples}[2026/12/11 Semantic macros for The Fundamental Principles]
+
+% ===================================================================
+%  Semantic markup used in lang/<lang>/chapters/*.tex
+%  Every macro below takes translatable text as its argument; the
+%  translation scripts keep the macros and translate the arguments.
+% ===================================================================
+
+\RequirePackage[table]{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=fpblue}
+
+\definecolor{fpblue}{HTML}{0069A8}      % headings (as in the print edition)
+\definecolor{fpnavy}{HTML}{284D82}      % table section bars
+\definecolor{fpdark}{HTML}{1B2B55}      % table header background
+\definecolor{fpbar}{HTML}{D4DBF0}       % table section bar background
+\definecolor{fpred}{HTML}{D2232A}       % "Future" in the prophecy table
+
+% Script face for labels such as "Bible Verses" (Zapf Chancery / URW Chancery)
+\newcommand{\fpscript}{\fontfamily{pzc}\selectfont}
+
+% -------------------------------------------------------------------
+% \principle{<number>}{<short title>}{<full text of the principle>}
+% Opens a new chapter: a title page with the 1889 wording of the principle.
+\newcommand{\principle}[3]{%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\principlelabel\ #1\hfill\normalfont\small\textsc{#2}\quad}%
+  \markboth{#2}{}%
+  \vspace*{\fill}
+  \begin{center}
+    {\fpscript\fontsize{34}{40}\selectfont\color{fpblue}\principlelabel\ #1\par}
+    \vspace{1.2em}
+    {\cinzel\color{fpblue}\large #2\par}
+    \vspace{1.6em}
+    \begin{minipage}{0.9\textwidth}\centering
+      {\cinzel\small #3\par}
+    \end{minipage}
+  \end{center}
+  \vspace*{\fill}
+  \clearpage
+}
+
+% \fpchapter{<title>} -- unnumbered chapter (Preface, Introduction, ...)
+\newcommand{\fpchapter}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{}%
+}
+
+% \clause{<portion of the principle>} -- section heading inside a principle
+\newcommand{\clause}[1]{%
+  \Needspace{6\baselineskip}%
+  \section*{#1}%
+  \addcontentsline{toc}{section}{#1}%
+}
+
+% \subclause{<heading>} -- smaller italic heading (e.g. inside Principle 7)
+\newcommand{\subclause}[1]{\subsection*{#1}}
+
+% \sourcegroup{Bible Verses | Ellen White | Early Adventists | Conclusion}
+\newcommand{\sourcegroup}[1]{%
+  \par\Needspace{4\baselineskip}%
+  \vspace{0.6em}%
+  {\centering\fpscript\LARGE #1\par}%
+  \vspace{0.2em}%
+}
+
+% \source{<author, title, page>} -- reference line after a quotation
+\newcommand{\source}[1]{%
+  \par\vspace{-\parskip}\vspace{0.15em}%
+  {\setlength{\leftskip}{1.6em}\setlength{\parindent}{-0.8em}%
+   \noindent\hspace*{-0.8em}–\hspace{0.45em}#1\par}%
+}
+
+% \qpar -- new paragraph inside one quotation (indented, no extra space)
+\newcommand{\qpar}{\par\vspace{-\parskip}\hspace*{1.2em}\ignorespaces}
+
+% \note{<text>} -- publishers' note (printed smaller with the NOTE: label)
+\newcommand{\note}[1]{%
+  \par
+  {\small\setlength{\leftskip}{2.5em}\setlength{\rightskip}{2.5em}%
+   \noindent\textit{\notelabel}\ #1\par}%
+}
+
+% \yearbooknote{<text>} -- note printed with the original 1889 Year Book text
+\newcommand{\yearbooknote}[1]{%
+  \par{\small\color{fpblue}#1\par}%
+}
+
+% \signature{<name>}
+\newcommand{\signature}[1]{\par{\raggedleft #1\par}}
+
+% \epigraph{<verse>}{<reference>} -- centered verse on its own page
+\newcommand{\fpepigraph}[2]{%
+  \clearpage\thispagestyle{empty}%
+  \vspace*{\fill}
+  \begin{center}
+    \begin{minipage}{0.8\textwidth}\centering
+      {\large #1\par}
+      \vspace{0.4em}
+      {\large\textit{#2}\par}
+    \end{minipage}
+  \end{center}
+  \vspace*{\fill}
+  \clearpage
+}
+
+% -------------------------------------------------------------------
+% Figures and charts
+\newcommand{\fpfigure}[3][0.85]{% [width] {file} {caption}
+  \begin{figure}[H]\centering
+    \includegraphics[width=#1\linewidth,height=0.8\textheight,keepaspectratio]{#2}
+    \if\relax\detokenize{#3}\relax\else\caption*{#3}\fi
+  \end{figure}
+}
+% A whole page (scan, chart): scaled into the text block on its own page
+\newcommand{\fullpageimage}[1]{%
+  \clearpage
+  \begin{center}
+    \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{#1}
+  \end{center}
+  \clearpage
+}
+
+% -------------------------------------------------------------------
+% Two-column comparison tables (e.g. Levitical vs Christ's priesthood).
+% Built on paracol so long cells can break across pages.
+%   \begin{comparisontable}{<left heading>}{<right heading>}
+%     \comparisonsection{<section bar>}
+%     <left column text> \switchcolumn <right column text> \comparisonrowend
+%   \end{comparisontable}
+\setlength{\columnseprule}{0.4pt}
+\colseprulecolor{fpnavy}
+\newenvironment{comparisontable}[2]{%
+  \par\medskip
+  {\setlength{\fboxsep}{4pt}\noindent\colorbox{fpdark}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep}{%
+      \color{white}\cinzel
+      \parbox[t]{0.48\linewidth}{\centering #1}\hfill
+      \parbox[t]{0.48\linewidth}{\centering #2}}}\par}%
+  \small
+  \setlength{\parskip}{1ex}%
+  \begin{paracol}{2}%
+}{%
+  \end{paracol}%
+  \par\medskip
+}
+\newcommand{\comparisonsection}[1]{%
+  \switchcolumn[0]*[{\par\smallskip\noindent\colorbox{fpbar}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep}{\centering\color{fpnavy}\cinzel\small #1}}\par\smallskip}]%
+}
+\newcommand{\comparisonrowend}{\switchcolumn[0]*}
+
+% -------------------------------------------------------------------
+% Prophecy & fulfillment table (Principle 7)
+%   \begin{prophecytable}{Prophecy}{Fulfillment}{Year foretold}{Year fulfilled}
+%     \prophecysection{<title>}
+%     \prophecyrow{<year foretold>}{<prophecy refs>}{<fulfillment>}{<year fulfilled>}
+%   \end{prophecytable}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newenvironment{prophecytable}[4]{%
+  \par\small
+  \setlength{\tabcolsep}{3pt}%
+  \renewcommand{\arraystretch}{1.15}%
+  \begin{longtable}{|C{0.2\linewidth}|C{0.235\linewidth}|C{0.235\linewidth}|C{0.2\linewidth}|}
+  \hline
+  \multicolumn{2}{|>{\columncolor{fpdark}}c|}{\color{white}\cinzel #1} &
+  \multicolumn{2}{>{\columncolor{fpdark}}c|}{\color{white}\cinzel #2}\\
+  \multicolumn{2}{|>{\columncolor{fpdark}}l|}{\color{white}\cinzel\scriptsize #3} &
+  \multicolumn{2}{>{\columncolor{fpdark}}r|}{\color{white}\cinzel\scriptsize #4}\\
+  \hline\endhead
+}{%
+  \end{longtable}\par
+}
+\newcommand{\prophecysection}[1]{%
+  \multicolumn{4}{|>{\columncolor{fpbar}}c|}{\parbox{0.92\linewidth}{\centering\vspace{2pt}\color{fpnavy}\cinzel #1\vspace{2pt}}}\\\hline
+}
+\newcommand{\prophecyrow}[4]{%
+  {\color{fpblue}\bfseries #1} & #2 & #3 & {\color{fpblue}\bfseries #4}\\\hline
+}
+\newcommand{\prophecysectionnote}[1]{%
+  \multicolumn{4}{|>{\columncolor{fpbar}}c|}{\parbox{0.92\linewidth}{\centering\color{fpnavy}\footnotesize\itshape #1\vspace{2pt}}}\\\hline
+}
+\newcommand{\future}[1]{{\color{fpred}#1}}
+
+% Greek words (e.g. Abussos)
+\providecommand{\textgreek}[1]{{\fontencoding{LGR}\selectfont #1}}
+
+% \smallpara{<text>} -- continuation of a note or other small-print paragraph
+\newcommand{\smallpara}[1]{%
+  \par{\small\setlength{\leftskip}{2.5em}\setlength{\rightskip}{2.5em}\noindent #1\par}%
+}
+
+% \landscapechart{<file>} -- a wide chart, rotated onto its own page
+\newcommand{\landscapechart}[1]{%
+  \clearpage
+  \thispagestyle{plain}%
+  \vspace*{\fill}
+  \begin{center}
+    \rotatebox{90}{\includegraphics[width=0.98\textheight,height=\textwidth,keepaspectratio]{#1}}
+  \end{center}
+  \vspace*{\fill}
+  \clearpage
+}
+
+% \costumefigure{<photo 1>}{<photo 2>}{<caption>}
+\newcommand{\costumefigure}[3]{%
+  \begin{figure}[H]\centering
+    \includegraphics[height=0.32\textheight]{#1}\hspace{1em}%
+    \includegraphics[height=0.32\textheight]{#2}
+    \caption*{#3}
+  \end{figure}
+}
+
+% \introsection{<heading>} -- run-in subheading in the Introduction
+\newcommand{\introsection}[1]{\par\Needspace{3\baselineskip}\vspace{0.4em}{\large\itshape #1\par}\nopagebreak\vspace{-0.6\parskip}}
+
+% make babel's \textgreek safe inside headings and the table of contents
+\RequirePackage{etoolbox}
+\AtBeginDocument{\ifdefined\textgreek\robustify{\textgreek}\fi}
+
+% \inputchapter{<name>} -- input lang/<current>/chapters/<name>.tex, falling back to English
+% when the chapter is not translated yet (useful while a translation is in progress)
+\newcommand{\inputchapter}[1]{%
+  \IfFileExists{lang/\currentlang/chapters/#1.tex}%
+    {\input{lang/\currentlang/chapters/#1}}%
+    {\input{lang/en/chapters/#1}}%
+}

@@ -1,0 +1,34 @@
+# Settings used by the translation scripts (scripts/translation.py)
+language: "English"
+babel: "english"
+bible_verse_translation: "KJV - King James Version"
+# Convert straight quotes in the AI output to typographic “ ” ‘ ’ (set to false for languages that use „ “ or « »)
+fix_quotation_marks: true
+# Fixed terms: fill in the target-language equivalent in lang/<lang>/config.yaml.
+# Empty values are ignored.
+translation_mapping:
+  "Fundamental Principle": ""
+  "fundamental principles": ""
+  "foundation principles": ""
+  "pillars of our faith": ""
+  "landmarks": ""
+  "Bible Verses": ""
+  "Ellen White": ""
+  "Early Adventists": ""
+  "Adventist pioneers": ""
+  "Conclusion": ""
+  "NOTE:": ""
+  "present truth": ""
+  "the third angel’s message": ""
+  "the three angels’ messages": ""
+  "the investigative judgment": ""
+  "the cleansing of the sanctuary": ""
+  "the most holy place": ""
+  "the holy place": ""
+  "the daily": ""
+  "the mark of the beast": ""
+  "the image of the beast": ""
+  "Spirit of Prophecy": ""
+  "the Year Book": ""
+  "Seventh-day Adventist": ""
+  "Judgment Hour Ministries": "Judgment Hour Ministries"
