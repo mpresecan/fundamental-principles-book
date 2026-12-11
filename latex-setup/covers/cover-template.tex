@@ -1,0 +1,101 @@
+% Cover artwork template, compiled with XeLaTeX by scripts/make-covers.py.
+% The script defines before \input:
+%   \coverwidth, \coverheight  -- page size (e.g. 8.5in, 11in)
+%   \coverlang                 -- language folder (e.g. es)
+%   \coverside                 -- front or back
+% Every element is designed at US Letter width (8.5in) and scaled by \coverscale,
+% so the covers keep their proportions on every layout instead of being stretched.
+\documentclass{article}
+\usepackage[paperwidth=\coverwidth,paperheight=\coverheight,margin=0pt]{geometry}
+\usepackage{polyglossia}
+\setdefaultlanguage{\coverbabel}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{fitting}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\def\artdir{latex-setup/covers/art/}
+\newfontfamily\coverscript{PinyonScript-Regular.ttf}[Path=\artdir fonts/]
+\newfontfamily\covercaps{Cinzel-Regular.ttf}[Path=\artdir fonts/, BoldFont=Cinzel-Bold.ttf, LetterSpace=8]
+\newfontfamily\covercapsplain{Cinzel-Regular.ttf}[Path=\artdir fonts/, BoldFont=Cinzel-Bold.ttf]
+\newfontfamily\coveritalic{EBGaramond-Italic.otf}[Path=\artdir fonts/, BoldFont=EBGaramond-BoldItalic.otf, Letters=SmallCaps, LetterSpace=6]
+
+% language strings
+\input{lang/\coverlang/covers/cover-text}
+
+\newlength{\cvW}\setlength{\cvW}{\coverwidth}
+\newlength{\cvH}\setlength{\cvH}{\coverheight}
+\pgfmathsetmacro{\coverscale}{\cvW/8.5in}
+\pgfmathsetmacro{\aspect}{\cvH/\cvW}
+
+\newlength{\backw}\setlength{\backw}{\coverscale\dimexpr 1.9in\relax}
+\setlength{\backw}{\dimexpr\cvW-\backw\relax}
+\newlength{\backh}\setlength{\backh}{\coverscale\dimexpr 2.6in\relax}
+\setlength{\backh}{\dimexpr\cvH-\backh\relax}
+\definecolor{coverwhite}{RGB}{248,246,240}
+
+% Back-cover text: find the largest font size that fits the frame
+\newsavebox{\backbox}
+\newdimen\backsize \backsize=30pt
+\newcommand{\setbacktext}{%
+  \sbox{\backbox}{\parbox[c][\backh][c]{\backw}{%
+    \color{coverwhite}\covercapsplain\frenchspacing
+    \fontsize{\backsize}{1.32\backsize}\selectfont\setlength{\parindent}{1.2em}%
+    \noindent\coverbackquote\par
+    \vspace{1em}{\centering\coverbacksource\par}}}}
+\newcommand{\fitbacktext}{%
+  \loop
+    \setbox0=\vbox{\hsize=\backw\covercapsplain\frenchspacing
+      \fontsize{\backsize}{1.32\backsize}\selectfont\setlength{\parindent}{1.2em}%
+      \noindent\coverbackquote\par\vspace{1em}{\centering\coverbacksource\par}}%
+    \dimen0=\ht0 \advance\dimen0 by \dp0
+  \ifdim\dimen0>\backh \advance\backsize by -0.25pt \repeat
+  \setbacktext}
+
+\begin{document}
+\fitbacktext
+\begin{tikzpicture}[remember picture,overlay]
+  % leather background (2600 x 5400 px, synthesised from the original cover), drawn at the
+  % same grain size relative to the page width on every layout and cropped by the page
+  \node[inner sep=0pt,anchor=north west] at (current page.north west)
+    {\includegraphics[width=1.03\cvW]{\artdir texture.jpg}};
+\end{tikzpicture}%
+\ifnum\pdfstrcmp{\coverside}{front}=0
+\begin{tikzpicture}[remember picture,overlay,every node/.style={inner sep=0pt,text=coverwhite}]
+  % title block, anchored near the top
+  \node[anchor=north,scale=\coverscale] (pre) at ([yshift=-0.075\cvH]current page.north)
+    {\begin{tabular}{@{}c@{}}
+      \tikz[baseline=-0.6ex]\draw[coverwhite,line width=0.6pt] (0,0)--(1.1in,0);\hspace{0.25in}%
+      {\covercaps\fontsize{40}{40}\selectfont\coverpretitle}%
+      \hspace{0.25in}\tikz[baseline=-0.6ex]\draw[coverwhite,line width=0.6pt] (0,0)--(1.1in,0);
+    \end{tabular}};
+  \node[anchor=north] (title) at ([yshift=-0.12in*\coverscale]pre.south)
+    {\resizebox{0.86\cvW}{!}{\coverscript\fontsize{80}{80}\selectfont\covertitle}};
+  \node[anchor=north,scale=\coverscale] (sub) at ([yshift=-0.22in*\coverscale]title.south)
+    {\parbox{7in}{\centering\coveritalic\fontsize{19}{25}\selectfont\coversubtitle}};
+  % tagline near the bottom
+  \node[anchor=south,scale=\coverscale] (tag) at ([yshift=0.085\cvH]current page.south)
+    {\parbox{7in}{\centering\coveritalic\fontsize{14}{19}\selectfont\covertagline}};
+  % emblem, centred between the subtitle and the tagline
+  \path (sub.south) -- (tag.north) coordinate[pos=0.5] (mid);
+  \node[anchor=center] (emb) at (mid -| current page.center)
+    {\includegraphics[width=0.57\cvW]{\artdir emblem.png}};
+\end{tikzpicture}
+\else
+\begin{tikzpicture}[remember picture,overlay]
+  % double frame
+  \foreach \i/\lw in {0.32/1.2pt, 0.40/0.6pt}{
+    \draw[coverwhite,line width=\lw]
+      ([xshift=\i in*\coverscale,yshift=-\i in*\coverscale]current page.north west)
+      rectangle ([xshift=-\i in*\coverscale,yshift=\i in*\coverscale]current page.south east);
+  }
+  \node[anchor=center,inner sep=0pt] at (current page.center) {%
+    \usebox{\backbox}};
+\end{tikzpicture}
+\fi
+\mbox{}
+\end{document}

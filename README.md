@@ -110,3 +110,14 @@ mkdir work && FP_PDF=book.pdf FP_WORK=work python tools/pdf-conversion/extract.p
 FP_PDF=book.pdf FP_WORK=work python tools/pdf-conversion/writer.py
 FP_WORK=work python tools/pdf-conversion/verify.py   # word-level comparison PDF vs LaTeX
 ```
+
+## Covers
+
+Covers are rendered per language and layout from `latex-setup/covers/cover-template.tex`
+(leather texture, emblem and fonts in `latex-setup/covers/art/`) and the strings in
+`lang/<lang>/covers/cover-text.tex`:
+
+    python3 scripts/make-covers.py es            # all layouts
+    python3 scripts/make-covers.py es mobile     # one layout
+
+This writes `lang/<lang>/covers/<layout>/front.jpg` and `back.jpg` at 300 dpi in each layout's exact proportions.
