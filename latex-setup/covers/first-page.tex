@@ -6,8 +6,11 @@
 
 \begin{center}
     \vspace*{1cm}
+    % languages without an article (e.g. Croatian) leave \bookpretitle empty
+    \if\relax\detokenize\expandafter{\bookpretitle}\relax\else
     {\cinzel\color{fpblue}\Large --- \bookpretitle{} ---\par}
     \vspace{0.3cm}
+    \fi
     \ifdim \textwidth < 400pt
       {\fpscript\color{fpblue}\fontsize{34}{40}\selectfont \booktitleshort\par}
     \else
