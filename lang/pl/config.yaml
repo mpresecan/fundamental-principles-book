@@ -1,0 +1,89 @@
+# Settings used by the translation scripts (scripts/translation.py)
+#
+# STYLE SHEET (Polish) -- every chapter follows these decisions
+# - Bible: Biblia Gdańska, wording of the 1875 edition (text: github.com/LukeWhaskavski/biblia-gdanska-1875,
+#   OSIS source/BG1875.xml) with the old "é" normalised to "e"; nothing else in the spelling is modernised
+#   ("niemasz", "Jezusową", "Syon" stay). Verse numbers follow the English (KJV) references; in Psalms with a
+#   title the BG text is taken from the matching verse (BG counts the title as verse 1).
+# - Bible book names (BG style, full): 1 Mojżeszowa ... 5 Mojżeszowa, Jozuego, Sędziów, Rut, 1 Samuelowa,
+#   1 Królewska, 1 Kronik, Ezdrasza, Nehemiasza, Estery, Joba, Psalm, Przypowieści, Kaznodziei, Pieśń nad Pieśniami,
+#   Izajasza, Jeremiasza, Treny, Ezechiela, Daniela, Ozeasza ... Malachiasza, Mateusza, Marka, Łukasza, Jana,
+#   Dzieje Apostolskie, Rzymian, 1 Koryntów, Galatów, Efezów, Filipensów, Kolosensów, 1 Tesalonicensów,
+#   1 Tymoteusza, Tytusa, Filemona, Żydów, Jakuba, 1 Piotra, 1 Jana, Judy, Objawienie.
+#   Abbreviations (where the English abbreviates): 1 Mojż., Ps., Przyp., Kazn., Izaj., Jer., Ezech., Dan., Mal.,
+#   Mat., Mar., Łuk., Jan., Dz., Rzym., 1 Kor., Gal., Efez., Kol., 1 Tes., 1 Tym., Żyd., Jak., 1 Piotr., Obj.
+# - The 28 statements of 1889 (\principle and \clause) are taken word for word from the human-reviewed Polish
+#   declaration of The Forgotten Pillar (forgotten-pillar/the-forgotten-pillar-book, lang/pl/chapters/appendix.tex),
+#   including its Bible references; clauses repeat that wording, [bracketed insertions] translated and kept.
+# - Ellen White -> "Ellen White" (as in The Forgotten Pillar); other authors as written.
+# - Publication titles stay in English (in \textit{...} or plain where the English has them plain).
+# - Source lines: par. -> akap.; p./pp. -> s.; Vol. -> t.; No. -> nr; Book -> Księga; "brackets added/original" ->
+#   "nawiasy dodane/oryginalne"; "Bible verse(s) brought into text from footnote" -> "werset biblijny przeniesiony /
+#   wersety biblijne przeniesione do tekstu z przypisu".
+# - Dates: "15 grudnia 1885"; BC/AD -> "przed Chr." / "po Chr.".
+# - Group labels: Wersety biblijne / Ellen White / Pierwsi adwentyści / Podsumowanie.
+# - Quotation marks: Polish „…” outside, ‚…’ inside.
+# - Terms: sanctuary -> świątynia (Hebrews/Daniel context, as in the FP declaration), tabernacle -> przybytek,
+#   most holy place -> miejsce najświętsze, investigative judgment -> sąd śledczy, three angels' messages ->
+#   poselstwa trzech aniołów, probation -> czas próby (as in the FP declaration), Spirit of Prophecy ->
+#   Duch Proroctwa, present truth -> obecna prawda, landmarks -> kamienie graniczne, pioneers -> pionierzy.
+language: "Polish"
+babel: "polish"
+bible_verse_translation: "Biblia Gdańska (1632; text of the 1875 edition)"
+fix_quotation_marks: false
+translation_mapping:
+  # --- from The Forgotten Pillar (lang/pl/config.yaml)
+  "personality": "osobowość"
+  "the personality of God": "osobowość Boga"
+  "quality or state being a person": "właściwość lub stan jako osoby"
+  "the quality or state of God being a person": "właściwość lub stan Boga jako osoby"
+  "the express image of His person": "wyraz Jego istoty"
+  "fundamental principles": "fundamentalne zasady"
+  "foundation principles": "podstawowe zasady"
+  "fundamental beliefs": "fundamentalne wierzenia"
+  "pillars of our faith": "filary naszej wiary"
+  "waymarks": "znaki"
+  "sentiments": "poglądy"
+  "Ellen White": "Ellen White"
+  "Seventh-day Adventist Church": "Kościół Adwentystów Dnia Siódmego"
+  "The Living Temple (the book)": "The Living Temple"
+  "spiritualism": "spirytualizm"
+  "spiritualizers": "spirytualiści"
+  "the spiritual view": "duchowy pogląd"
+  "controversy": "spór"
+  "the Trinity doctrine": "doktryna o Trójcy"
+  "patchwork theories": "łatane teorie"
+  "A Declaration of the Fundamental Principles, Taught and Practiced by the Seventh-Day Adventists": "Deklaracja Fundamentalnych Zasad, nauczanych i praktykowanych przez Adwentystów Dnia Siódmego"
+  # --- terms used in the reviewed Polish declaration (appendix.tex)
+  "Seventh-day Adventists": "Adwentyści Dnia Siódmego"
+  "the cleansing of the sanctuary": "oczyszczenie świątyni"
+  "the most holy place": "miejsce najświętsze"
+  "the investigative judgment": "sąd śledczy"
+  "the three messages of Revelation 14": "trzy poselstwa z Obj 14"
+  "the temporal millennium": "doczesne tysiąclecie"
+  "the papacy": "papiestwo"
+  "the man of sin": "człowiek grzechu"
+  "a peculiar people": "szczególny lud"
+  "the close of probation": "koniec czasu próby"
+  "translation (of the living saints)": "przemienienie"
+  # --- this book
+  "Fundamental Principle": "Fundamentalna Zasada"
+  "The Fundamental Principles": "Fundamentalne Zasady"
+  "landmarks": "kamienie graniczne"
+  "Bible Verses": "Wersety biblijne"
+  "Early Adventists": "Pierwsi adwentyści"
+  "Adventist pioneers": "adwentystyczni pionierzy"
+  "Conclusion": "Podsumowanie"
+  "NOTE:": "UWAGA:"
+  "present truth": "obecna prawda"
+  "the third angel’s message": "poselstwo trzeciego anioła"
+  "the three angels’ messages": "poselstwa trzech aniołów"
+  "the holy place": "miejsce święte"
+  "the daily": "ustawiczna [ofiara]"
+  "the mark of the beast": "znamię bestii"
+  "the image of the beast": "obraz bestii"
+  "Spirit of Prophecy": "Duch Proroctwa"
+  "the Year Book": "Rocznik"
+  "Judgment Hour Ministries": "Judgment Hour Ministries"
+  "brackets added": "nawiasy dodane"
+  "brackets original": "nawiasy oryginalne"
