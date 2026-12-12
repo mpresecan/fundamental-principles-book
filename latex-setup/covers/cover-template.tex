@@ -48,11 +48,14 @@
     \noindent\coverbackquote\par
     \vspace{1em}{\centering\coverbacksource\par}}}}
 \newcommand{\fitbacktext}{%
+  % measure the text exactly as \setbacktext sets it (same \parbox, natural height)
   \loop
-    \setbox0=\vbox{\hsize=\backw\covercapsplain\frenchspacing
+    \sbox{\backbox}{\parbox{\backw}{%
+      \color{coverwhite}\covercapsplain\frenchspacing
       \fontsize{\backsize}{1.32\backsize}\selectfont\setlength{\parindent}{1.2em}%
-      \noindent\coverbackquote\par\vspace{1em}{\centering\coverbacksource\par}}%
-    \dimen0=\ht0 \advance\dimen0 by \dp0
+      \noindent\coverbackquote\par
+      \vspace{1em}{\centering\coverbacksource\par}}}%
+    \dimen0=\ht\backbox \advance\dimen0 by \dp\backbox
   \ifdim\dimen0>\backh \advance\backsize by -0.25pt \repeat
   \setbacktext}
 

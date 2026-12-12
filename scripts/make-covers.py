@@ -17,7 +17,7 @@ LAYOUTS = {  # paper width, height (same as latex-setup/layout/*.sty)
     'book-print': ('6in', '9in'),
     'mobile': ('3in', '6in'),
 }
-BABEL = {'en': 'english', 'es': 'spanish'}
+BABEL = {'en': 'english', 'es': 'spanish', 'hr': 'croatian'}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 

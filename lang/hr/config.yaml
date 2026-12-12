@@ -3,7 +3,7 @@
 # The Forgotten Pillar (forgotten-pillar/the-forgotten-pillar-book, lang/hr: config.yaml and chapters/appendix.tex).
 language: "Croatian"
 babel: "croatian"
-bible_verse_translation: "Varaždinska Biblija HBN"
+bible_verse_translation: "Riječka Biblija (mpresecan/rijecka-biblija)"
 fix_quotation_marks: true
 translation_mapping:
   # --- from The Forgotten Pillar (lang/hr/config.yaml)
@@ -63,4 +63,4 @@ translation_mapping:
 # p. -> str., pp. -> str., par. -> odl., Vol. -> sv., No. -> br.; dates as "10. srpnja 1888.".
 # Bible references keep KJV versification with Croatian book names, as in The Forgotten Pillar:
 # "Postanak 2:2, 3", "Ivan 3:3, 5", "1 Korinćanima 15:51, 52", "Malahija 4:1".
-# LORD in verses is written GOSPOD, as in the Varaždinska Biblija.
+# Bible verses are quoted from the Riječka Biblija (KJV-based); LORD is written GOSPODIN as there.
