@@ -26,7 +26,7 @@
 # - Terms: sanctuary -> świątynia (Hebrews/Daniel context, as in the FP declaration), tabernacle -> przybytek,
 #   most holy place -> miejsce najświętsze, investigative judgment -> sąd śledczy, three angels' messages ->
 #   poselstwa trzech aniołów, probation -> czas próby (as in the FP declaration), Spirit of Prophecy ->
-#   Duch Proroctwa, present truth -> obecna prawda, landmarks -> kamienie graniczne, pioneers -> pionierzy.
+#   Duch Proroctwa, present truth -> teraźniejsza prawda, landmarks -> kamienie graniczne, pioneers -> pionierzy.
 #   Sabbath -> szabat in prose (Forgotten Pillar); Biblia Gdańska quotations keep their own "sabat"/"sabbat".
 language: "Polish"
 babel: "polish"
@@ -76,7 +76,7 @@ translation_mapping:
   "Adventist pioneers": "adwentystyczni pionierzy"
   "Conclusion": "Podsumowanie"
   "NOTE:": "UWAGA:"
-  "present truth": "obecna prawda"
+  "present truth": "teraźniejsza prawda"
   "the third angel’s message": "poselstwo trzeciego anioła"
   "the three angels’ messages": "poselstwa trzech aniołów"
   "the holy place": "miejsce święte"
