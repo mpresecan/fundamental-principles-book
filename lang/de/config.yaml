@@ -1,6 +1,21 @@
 # Settings used by the translation scripts (scripts/translation.py)
-# The wording of the 28 principles follows the human-reviewed German translation
-# "Fundamentale Glaubensprinzipien der Siebenten-Tags-Adventisten 1889" (J7: Jünger Christi, www.J-7.org, 11.06.2026).
+#
+# STYLE SHEET (German) -- every chapter follows these decisions
+# - The 28 principles, \clause headings derived from them, and the Year Book footnotes follow the human-reviewed
+#   German translation "Fundamentale Glaubensprinzipien der Siebenten-Tags-Adventisten 1889" (J7, www.J-7.org).
+# - Bible: Lutherbibel 1912 wording in modern spelling; German book names written out (1 Mose, Römer, Offenbarung);
+#   references with comma and dot: "Römer 3,23", "Johannes 14,1-3", "Psalm 37,11.29". German verse numbering
+#   (Psalm 89,35 = Ps 89:34; Jesaja 64,5 = Isa 64:6; Maleachi 3,19-21 = Mal 4:1-3; Joel 3,1-2 = Joel 2:28-29).
+# - Ellen White -> "Ellen G. White"; other authors as written (James White, Uriah Smith, ...).
+# - Publication titles stay in English inside \textit{...} (The Desire of Ages, Manuscript 129, The Review and Herald).
+# - Source lines: p. -> S.; par. -> Abs.; Vol. -> Bd.; No. -> Nr.; "Book 1" stays; "brackets added/original" ->
+#   "Klammern hinzugefügt/im Original"; "Bible verse(s) brought into text from footnote" -> "Bibelvers(e) aus der
+#   Fußnote in den Text übernommen"; "(Introduction)" -> "(Einleitung)"; "(Preface)" -> "(Vorwort)".
+# - Dates: "15. Dezember 1885"; BC/AD -> "v. Chr." / "n. Chr.".
+# - Group labels: Bibelverse / Ellen G. White / Frühe Adventisten / Schlussfolgerung. "Fundamental Principle" ->
+#   "Glaubensprinzip".
+# - Quotation marks: German „…“ outside, ‚…‘ inside (fix_quotation_marks: false).
+# - Stray page numbers from the English source PDF are dropped.
 language: "German"
 babel: "ngerman"
 bible_verse_translation: "Lutherbibel 1912"
