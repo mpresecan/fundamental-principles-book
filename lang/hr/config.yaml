@@ -1,0 +1,66 @@
+# Settings used by the translation scripts (scripts/translation.py)
+# Mappings and the wording of the 28 principles follow the human-reviewed Croatian edition of
+# The Forgotten Pillar (forgotten-pillar/the-forgotten-pillar-book, lang/hr: config.yaml and chapters/appendix.tex).
+language: "Croatian"
+babel: "croatian"
+bible_verse_translation: "Varaždinska Biblija HBN"
+fix_quotation_marks: true
+translation_mapping:
+  # --- from The Forgotten Pillar (lang/hr/config.yaml)
+  "personality": "ličnost"
+  "the personality of God": "ličnost Boga"
+  "quality or state being a person": "kvaliteta ili stanje koja nekog čine osobom"
+  "the quality or state of God being a person": "kvaliteta ili stanje koja Boga čine osobom"
+  "the express image of His person": "savršena slika Njegove osobe"
+  "fundamental principles": "fundamentalni principi"
+  "foundation principles": "temeljni principi"
+  "fundamental beliefs": "temeljna vjerovanja"
+  "pillars of our faith": "stupovi naše vjere"
+  "waymarks": "međaši"
+  "sentiments": "sentimenti"
+  "Ellen White": "Ellen White"
+  "Seventh-day Adventist Church": "Crkva Adventista Sedmoga Dana"
+  "spiritualism": "spiritualizam"
+  "spiritualizers": "spiritualisti"
+  "controversy": "kontroverza"
+  "the Trinity doctrine": "doktrina o Trojstvu"
+  "trinitarian": "trinitarijanski"
+  "patchwork theories": "teorije krpanja"
+  "A Declaration of the Fundamental Principles, Taught and Practiced by the Seventh-Day Adventists": "Deklaracija Fundamentalnih Principa koje Uče i Prakticiraju Adventisti Sedmog Dana"
+  # --- terms used in the reviewed Croatian declaration (appendix.tex)
+  "Seventh-day Adventists": "Adventisti Sedmog Dana"
+  "the cleansing of the sanctuary": "čišćenje svetišta"
+  "the most holy place": "Svetinja nad Svetinjama"
+  "the investigative judgment": "istražni sud"
+  "the three angels’ messages": "tri vijesti iz Otkrivenja 14 (vijesti triju anđela)"
+  "the temporal millennium": "privremeni milenij"
+  "the papacy": "papstvo"
+  "the man of sin": "čovjek grijeha"
+  "a peculiar people": "osobit narod"
+  "the close of probation": "kraj vremena milosti"
+  "translation (of the living saints)": "uzašašće"
+  # --- this book
+  "Fundamental Principle": "Fundamentalni Princip"
+  "The Fundamental Principles": "Fundamentalni Principi"
+  "landmarks": "međaši"
+  "Bible Verses": "Biblijski retci"
+  "Early Adventists": "Rani adventisti"
+  "Adventist pioneers": "adventistički pioniri"
+  "Conclusion": "Zaključak"
+  "NOTE:": "NAPOMENA:"
+  "present truth": "sadašnja istina"
+  "the third angel’s message": "vijest trećeg anđela"
+  "the holy place": "Svetinja"
+  "the daily": "svakodnevno"
+  "the mark of the beast": "žig zvijeri"
+  "the image of the beast": "lik zvijeri"
+  "Spirit of Prophecy": "Duh proroštva"
+  "the Year Book": "Godišnjak"
+  "Judgment Hour Ministries": "Judgment Hour Ministries"
+  "brackets added": "zagrade dodane"
+  "brackets original": "zagrade u izvorniku"
+# Reference lines (\source): book and periodical titles stay in English;
+# p. -> str., pp. -> str., par. -> odl., Vol. -> sv., No. -> br.; dates as "10. srpnja 1888.".
+# Bible references keep KJV versification with Croatian book names, as in The Forgotten Pillar:
+# "Postanak 2:2, 3", "Ivan 3:3, 5", "1 Korinćanima 15:51, 52", "Malahija 4:1".
+# LORD in verses is written GOSPOD, as in the Varaždinska Biblija.
