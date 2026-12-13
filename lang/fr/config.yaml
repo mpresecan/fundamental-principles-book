@@ -1,0 +1,83 @@
+# Settings used by the translation scripts (scripts/translation.py)
+#
+# STYLE SHEET (French) -- every chapter follows these decisions
+# - Fixed terms: the mappings below come from the French edition of The Forgotten Pillar
+#   (forgotten-pillar/the-forgotten-pillar-book, lang/fr/config.yaml) and must be followed exactly.
+# - 1889 statements and clauses: the French text of the 1889 Fundamental Principles from The Forgotten Pillar
+#   (lang/fr/chapters/appendix.tex), in sentence case, with its full Bible book names. Clauses repeat that wording.
+# - Bible: Ostervald 2018 wording ("l'Éternel" for LORD). French book names: Genèse, Exode, Lévitique, Nombres,
+#   Deutéronome, ..., Psaume (singular, as in the 1889 French text), Proverbes, Ecclésiaste, Ésaïe, Jérémie, Ézéchiel,
+#   Matthieu, Marc, Luc, Jean, Actes, Romains, 1 Corinthiens, Galates, Éphésiens, Hébreux, Jacques, 1 Pierre, Apocalypse.
+#   Abbreviations: Gen., Ex., Lév., Nomb., Deut., Ps., Prov., Eccl., És., Jér., Ézéch., Dan., Os., Mal., Matt., Rom.,
+#   1 Cor., Gal., Éph., Phil., Col., 1 Thess., 1 Tim., Héb., Jacq., 1 Pi., Apoc. Reference format: "Jean 17:1, 3".
+# - Ellen White -> "Ellen White" (unchanged); "Sister White" -> "Sœur White"; other authors as written.
+# - Group labels: Versets bibliques / Ellen White / Premiers adventistes / Conclusion. "NOTE:" -> "NOTE :".
+# - "Seventh-day Adventist(s)" -> "Adventiste(s) du Septième Jour" (capitalised, as in The Forgotten Pillar).
+# - Publication titles stay in English (Testimonies for the Church, The Review and Herald, Manuscript 129, Letter 32),
+#   inside \textit{...} only where the English has it.
+# - Source lines: par. -> par.; p. -> p.; Vol. -> vol.; No. -> n°; Book -> Livre; "brackets added/original" ->
+#   "crochets ajoutés/originaux"; "emphasis added" -> "soulignement ajouté"; "Bible verse(s) brought into text from
+#   footnote" -> "verset(s) biblique(s) intégré(s) au texte depuis une note de bas de page".
+# - Dates: "15 décembre 1885", "1er avril 1888"; BC/AD -> "av. J.-C." / "apr. J.-C.".
+# - Quotation marks: French guillemets « … » with a space inside; nested quotes “ … ”.
+#   babel is loaded with og=«, fg=» so the spacing inside guillemets is set by babel.
+# - Punctuation: a space before ; : ! ? (babel-french turns it into the correct thin space; AutoSpacePunctuation is off,
+#   so "Jean 3:16" and URLs are untouched).
+language: "French"
+babel: "french"
+bible_verse_translation: "Ostervald 2018"
+# French guillemets are written directly; do not convert to English curly quotes
+fix_quotation_marks: false
+translation_mapping:
+  # --- from The Forgotten Pillar (lang/fr/config.yaml) -- follow exactly
+  "personality": "personnalité"
+  "the personality of God": "la personnalité de Dieu"
+  "quality or state of being a person": "la qualité ou l'état d'être une personne"
+  "the quality or state of God being a person": "la qualité ou l'état de Dieu d'être une personne"
+  "the express image of His person": "l'empreinte de sa personne"
+  "fundamental principles": "les principes fondamentaux"
+  "foundation principles": "les principes fondamentaux"
+  "fundamental beliefs": "les croyances fondamentales"
+  "pillars of our faith": "les piliers de notre foi"
+  "waymarks": "repères"
+  "sentiments": "raisonnement"
+  "Ellen White": "Ellen White"
+  "Seventh-day Adventist Church": "L'Église Adventiste du Septième Jour"
+  "The Living Temple (the book)": "Le Temple Vivant (le livre)"
+  "spiritualism": "spiritualisme"
+  "spiritualizers": "spiritualistes"
+  "the spiritual view": "la vue spiritualiste"
+  "controversy": "controverse"
+  "Testimonies for the Church Containing Letters to Physicians and Ministers Instruction to Seventh-Day Adventists": "Témoignages pour l'Église contenant des lettres aux médecins et aux pasteurs - Instruction aux Adventistes du Septième Jour"
+  "the Trinity doctrine": "la doctrine de la Trinité"
+  "patchwork theories": "théories de rapiècement"
+  "A Declaration of the Fundamental Principles, Taught and Practiced by the Seventh-Day Adventists": "Déclaration des Principes Fondamentaux Enseignés et Pratiqués par les Adventistes du Septième Jour"
+  "scholars": "érudits"
+  "only begotten Son": "seul Fils engendré"
+  # --- this book
+  "Fundamental Principle": "Principe Fondamental"
+  "The Fundamental Principles": "Les Principes Fondamentaux"
+  "Bible Verses": "Versets bibliques"
+  "Early Adventists": "Premiers adventistes"
+  "Adventist pioneers": "pionniers adventistes"
+  "Conclusion": "Conclusion"
+  "NOTE:": "NOTE :"
+  "landmarks": "bornes"
+  "present truth": "vérité présente"
+  "the third angel’s message": "le message du troisième ange"
+  "the three angels’ messages": "les messages des trois anges"
+  "the investigative judgment": "le jugement investigatif"
+  "the cleansing of the sanctuary": "la purification du sanctuaire"
+  "the most holy place": "le lieu très saint"
+  "the holy place": "le lieu saint"
+  "the daily": "le continuel"
+  "the mark of the beast": "la marque de la bête"
+  "the image of the beast": "l'image de la bête"
+  "Spirit of Prophecy": "Esprit de prophétie"
+  "the Year Book": "l'Annuaire"
+  "Seventh-day Adventist": "Adventiste du Septième Jour"
+  "Judgment Hour Ministries": "Judgment Hour Ministries"
+  "brackets added": "crochets ajoutés"
+  "brackets original": "crochets originaux"
+  "high priest": "souverain sacrificateur"
+  "close of probation": "fin du temps de grâce"
