@@ -14,7 +14,9 @@
 # - Group labels: Versets bibliques / Ellen White / Premiers adventistes / Conclusion. "NOTE:" -> "NOTE :".
 # - "Seventh-day Adventist(s)" -> "Adventiste(s) du Septième Jour" (capitalised, as in The Forgotten Pillar).
 # - Publication titles stay in English (Testimonies for the Church, The Review and Herald, Manuscript 129, Letter 32),
-#   inside \textit{...} only where the English has it.
+#   inside \textit{...} only where the English has it. Exception -- the two titles mapped below are written in French,
+#   as in The Forgotten Pillar: "Témoignages pour l'Église contenant des lettres aux médecins et aux pasteurs -
+#   Instruction aux Adventistes du Septième Jour" and "Le Temple Vivant".
 # - Source lines: par. -> par.; p. -> p.; Vol. -> vol.; No. -> n°; Book -> Livre; "brackets added/original" ->
 #   "crochets ajoutés/originaux"; "emphasis added" -> "soulignement ajouté"; "Bible verse(s) brought into text from
 #   footnote" -> "verset(s) biblique(s) intégré(s) au texte depuis une note de bas de page".
